@@ -15,6 +15,7 @@ const CAMINHOS = {
   // Do protótipo
   relogio: "M12 3a9 9 0 1 0 .01 18A9 9 0 0 0 12 3m0 4v5l3 2",
   visto: "M4 12l5 5L20 6",
+  menu: "M3 5h18M3 12h18M3 19h18",
   fechar: "m6 6 12 12M6 18 18 6",
   ausencia: "M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2ZM7 3v4m10-4v4M3 10h18m-11 3 4 5m0-5-4 5",
   alerta: "M10 4q2-3 4 0l8 14q1 3-2 3H4q-3 0-2-3ZM12 9v4m0 4v.1",

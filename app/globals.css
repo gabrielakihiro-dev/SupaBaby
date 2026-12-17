@@ -101,10 +101,11 @@ img, svg { display: block; max-width: 100%; }
   clip-path: inset(50%); white-space: nowrap; border: 0;
 }
 .sb-pular {
-  position: absolute; left: 8px; top: -64px; z-index: 50; background: var(--sb-texto); color: #fff;
+  position: absolute; left: 8px; top: 8px; z-index: 50; background: var(--sb-texto); color: #fff;
+  max-width: calc(100% - 16px); transform: translateY(calc(-100% - 8px));
   padding: 12px 16px; border-radius: var(--sb-raio-pequeno); text-decoration: none; font-weight: 800;
 }
-.sb-pular:focus { top: 8px; }
+.sb-pular:focus { transform: none; }
 
 /* ---------- 3. Ícone ---------- */
 .sb-icone { flex: none; display: block; }
@@ -146,42 +147,64 @@ img, svg { display: block; max-width: 100%; }
 }
 .sb-item-inferior .sb-contador { position: absolute; top: 2px; left: calc(50% + 6px); min-width: 20px; height: 20px; font-size: .72rem; }
 
-/* Barra lateral: coordenação, computador primeiro. Em tela estreita vira faixa no topo. */
+/* Coordenação: menu no topo em telas estreitas e barra lateral no computador. */
 .sb-barra-lateral {
-  display: flex; align-items: center; gap: 12px; overflow-x: auto;
+  display: flex; align-items: center; gap: 12px;
   background: var(--sb-painel); border-bottom: 2px solid var(--sb-linha); padding: 8px 12px;
   position: sticky; top: 0; z-index: 20;
 }
-.sb-barra-lateral__marca { display: flex; align-items: center; flex: none; min-height: var(--sb-toque); }
+.sb-barra-lateral__marca { display: flex; align-items: center; min-width: 0; min-height: var(--sb-toque); }
 .sb-barra-lateral__marca img { height: 34px; width: auto; }
-.sb-barra-lateral ul { display: flex; gap: 6px; }
-.sb-barra-lateral__rodape { display: flex; margin-left: auto; flex: none; }
+.sb-barra-lateral__botao { display: none; }
+.sb-barra-lateral ul { display: flex; flex-direction: column; gap: 6px; }
+.sb-barra-lateral__rodape { border-top: 2px solid var(--sb-linha); padding-top: 10px; margin-top: 10px; }
+@media (width < 981px) {
+  .sb-barra-lateral__botao {
+    display: inline-flex; align-items: center; gap: 8px; margin-left: auto; flex: none;
+    min-height: var(--sb-toque); padding: 8px 12px; border: 0; border-radius: var(--sb-raio-pequeno);
+    background: var(--sb-fundo); color: var(--sb-acao); font-weight: 900;
+  }
+  .sb-barra-lateral__botao:hover, .sb-barra-lateral__botao[aria-expanded="true"] { background: var(--sb-suave); color: #9E2638; }
+  /* O toque no fundo fecha o menu sem acionar controles da página. */
+  .sb-barra-lateral__botao[aria-expanded="true"]::before {
+    content: ""; position: absolute; top: 100%; left: 0; right: 0; height: calc(100dvh - 100%);
+    background: #35233835; cursor: default;
+  }
+  .sb-barra-lateral__botao[aria-expanded="false"] + .sb-barra-lateral__menu { display: none; }
+  .sb-barra-lateral__menu {
+    position: absolute; top: calc(100% + 8px); right: 12px; width: min(340px, 100% - 24px);
+    max-height: calc(100dvh - 100% - 24px - env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain;
+    padding: 12px; border: 2px solid var(--sb-linha); border-radius: var(--sb-raio);
+    background: var(--sb-painel); box-shadow: 0 8px 24px #35233824;
+  }
+}
 .sb-item-lateral {
-  display: flex; align-items: center; gap: 12px; min-height: var(--sb-toque); padding: 10px 14px; white-space: nowrap;
+  position: relative; display: flex; align-items: center; gap: 12px; min-height: var(--sb-toque); padding: 10px 14px;
   border-radius: var(--sb-raio-pequeno); color: var(--sb-mudo); text-decoration: none; font-weight: 700;
+  line-height: 1.2;
   transition: background .15s, color .15s, transform .3s var(--sb-mola);
 }
 .sb-item-lateral:hover { background: var(--sb-fundo); color: var(--sb-texto); }
-.sb-item-lateral { position: relative; }
+.sb-item-lateral span:not(.sb-contador) { min-width: 0; }
 .sb-item-lateral[aria-current="page"] { background: var(--sb-suave); color: var(--sb-texto); font-weight: 900; }
 .sb-item-lateral[aria-current="page"]::before {
-  content: ""; position: absolute; left: 25%; right: 25%; bottom: 0; height: 4px; border-radius: 4px 4px 0 0; background: var(--sb-acao);
+  content: ""; position: absolute; left: 0; top: 20%; bottom: 20%; width: 4px; border-radius: 0 4px 4px 0; background: var(--sb-acao);
 }
 .sb-item-lateral[aria-current="page"] .sb-icone { color: var(--sb-acao); }
-.sb-item-lateral .sb-contador { margin-left: auto; }
+.sb-item-lateral .sb-contador {
+  flex: none; margin-left: auto; white-space: nowrap;
+  min-width: max(22px, 1.75em); height: max(22px, 1.75em);
+}
 @media (min-width: 981px) {
   .sb-barra-lateral {
     position: fixed; top: 0; bottom: 0; left: 0; width: var(--sb-lateral); z-index: 20;
     flex-direction: column; align-items: stretch; gap: 24px; overflow-y: auto; overflow-x: hidden;
     border-bottom: 0; border-right: 2px solid var(--sb-linha); padding: 28px 16px 20px;
   }
-  .sb-barra-lateral__marca { padding: 0 8px; }
-  .sb-item-lateral { white-space: normal; line-height: 1.2; }
-  .sb-item-lateral span:not(.sb-contador) { min-width: 0; }
-  .sb-item-lateral[aria-current="page"]::before { left: 0; right: auto; top: 20%; bottom: 20%; width: 4px; height: auto; border-radius: 0 4px 4px 0; }
+  .sb-barra-lateral__marca { flex: none; padding: 0 8px; }
   .sb-barra-lateral__marca img { height: 44px; }
-  .sb-barra-lateral ul { flex-direction: column; gap: 6px; }
-  .sb-barra-lateral__rodape { margin: auto 0 0; border-top: 2px solid var(--sb-linha); padding-top: 14px; flex-direction: column; }
+  .sb-barra-lateral__menu { display: contents; }
+  .sb-barra-lateral__rodape { flex: none; margin-top: auto; padding-top: 14px; }
 }
 
 /* Cabeçalho do app (pais e cuidador): marca e botão Sair, já que a barra inferior só tem 4 itens */
@@ -488,6 +511,7 @@ img, svg { display: block; max-width: 100%; }
 }
 
 /* ---------- Coordenação (T20) ---------- */
+.sb-resultado-cuidador { margin-block: var(--sb-esp-4); }
 .sb-lista-coord, .sb-grade-turmas, .sb-grade-widgets { display: grid; gap: 12px; }
 .sb-linha-coord { display: grid; gap: 12px; align-items: center; }
 .sb-linha-coord__dados { min-width: 0; }

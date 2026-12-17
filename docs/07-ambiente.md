@@ -118,6 +118,16 @@ desativada. [O recurso exige o plano Pro ou superior](https://supabase.com/docs/
 **Testes locais.** Rode `npm test` na raiz. O Node descobre os arquivos
 de teste automaticamente. Os casos de Storage simulam as respostas do SDK.
 
+**Exemplos na base compartilhada.** O projeto do time já tem exemplos
+fictícios adicionais que não fazem parte de `db/dados.sql`. Os dados podem
+mudar durante os testes da equipe. Não repita a carga inicial.
+
+| Perfil | O que conferir |
+|---|---|
+| Caio | Consulte a agenda do Gael e as repetições do Davi, incluindo a higiene pausada e o sono retomado. |
+| Ana | Confira a turma Berçário I A. A Lia pertence ao Maternal I A e fica fora da lista da Ana. |
+| Coordenação | Se a Nina ainda estiver sem turma, confira a fila de enturmação. No celular, abra **Menu → Crianças sem turma**. No computador, use a barra lateral. |
+
 **Banco.** No SQL Editor, execute [testes/banco/cenarios.sql](../testes/banco/cenarios.sql)
 e [testes/banco/seguranca.sql](../testes/banco/seguranca.sql) em consultas separadas.
 O primeiro cobre sete cenários. O segundo verifica as permissões e a aprovação
