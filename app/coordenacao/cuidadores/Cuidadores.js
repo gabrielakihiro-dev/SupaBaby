@@ -116,7 +116,7 @@ export default function Cuidadores() {
             <BotaoAdesivo type="submit" variante="primario" icone="mais" aria-disabled={enviando || undefined}>{enviando ? "Cadastrando…" : "Cadastrar cuidador"}</BotaoAdesivo>
           </div>
         </form>
-        <div role="status" aria-live="polite">
+        <div className="sb-resultado-cuidador" role="status" aria-live="polite">
           {criado && (
             <p>
               <strong>Cadastro de {criado.nome} criado e aprovado, sem turma.</strong> Atribua uma turma abaixo para a pessoa ver as crianças.
