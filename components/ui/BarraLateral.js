@@ -40,7 +40,11 @@ export default function BarraLateral({ itens, ativo, aoNavegar, rodape, rotulo =
 
   function navegar(item, evento) {
     aoNavegar?.(item, evento);
-    if (!evento.defaultPrevented) setAberto(false);
+    if (!aberto || evento.defaultPrevented) return;
+    if (evento.currentTarget.getAttribute("aria-current") === "page") {
+      botao.current?.focus({ preventScroll: true });
+    }
+    setAberto(false);
   }
 
   return (
